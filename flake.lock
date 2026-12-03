@@ -981,11 +981,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792594938,
-        "narHash": "sha256-KqSpeMfKX3wsqUQK266w/U/7Ami2QNZXR+9HDYsC9cw=",
+        "lastModified": 1796309039,
+        "narHash": "sha256-vbxMI6mhNPuvuHjdPu3Hn/fEpeOm7AFjHBpsBiz6DtY=",
         "ref": "refs/heads/main",
-        "rev": "25868eeb9895253b2bedf9a5368d37ef0f1dbea0",
-        "revCount": 87,
+        "rev": "66171d3b87b62e91e184722d71b25c3647ac27b3",
+        "revCount": 89,
         "type": "git",
         "url": "https://turning.computers.gay/sodiboo/sharkey-flake"
       },
