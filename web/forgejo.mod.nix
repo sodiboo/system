@@ -109,41 +109,48 @@
           '')
         ];
 
-      sops.secrets."forgejo-actions-runner-token" = { };
-
-      sops.templates.forgejo-actions-runner-env.content = ''
-        TOKEN="${config.sops.placeholder.forgejo-actions-runner-token}"
-      '';
-
       virtualisation.podman = {
         enable = true;
         dockerCompat = true;
         autoPrune.enable = true;
         defaultNetwork.settings.dns_enabled = true;
       };
-      services.gitea-actions-runner = {
+      services.forgejo-runner = {
         package = pkgs.forgejo-runner;
         instances.default = {
           enable = true;
-          url = "${config.services.forgejo.settings.server.ROOT_URL}";
-          tokenFile = config.sops.templates.forgejo-actions-runner-env.path;
-          name = "runner";
-          labels = [
-            "nixos-unstable:docker://turning.computers.gay/actions/nixos:unstable"
-            "nixos-stable:docker://turning.computers.gay/actions/nixos:stable"
-            "nixos-25.11:docker://turning.computers.gay/actions/nixos:25.11"
-          ];
 
           settings = {
             runner = {
               capacity = 4;
               timeout = "2h";
+
+              labels = [
+                "nixos-unstable:docker://turning.computers.gay/actions/nixos:unstable"
+                "nixos-stable:docker://turning.computers.gay/actions/nixos:stable"
+                "nixos-25.11:docker://turning.computers.gay/actions/nixos:25.11"
+              ];
             };
 
             container.options = "--memory 6G --cpus 6";
             container.network = "host";
+
+            server.connections.default = {
+              url ="${config.services.forgejo.settings.server.ROOT_URL}";
+
+              uuid = "753bc526-7e2d-46ec-8b55-3d29bb1d5a73";
+            };
           };
+
+          # the way nixpkgs exposes this option is stupid.
+          # `secrets.*` takes a filepath, loads it as systemd credential,
+          # then the setting gets the value `file:$CREDENTIALS_DIRECTORY/...` (where ... is arbitrary)
+          # and indeed, `file:*` is a "URL".
+          # so this higher-order version of `token_url` really takes a *path* and that's not a type error.
+          secrets.server.connections.default.token_url = config.sops.secrets.forgejo-actions-runner-token.path;
         };
       };
+
+      sops.secrets."forgejo-actions-runner-token" = { };
     };
 }
