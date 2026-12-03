@@ -48,7 +48,7 @@
               "github.com/caddy-dns/acmedns@v0.4.1"
             ];
 
-            hash = "sha256-zDJD5/qP5POsLYudLQFj/pnQUXn9wgwsCyBqrZhBf6o=";
+            hash = "sha256-8XKA1xiZVlgAw29TUCslG1h6SlLW8qu/e7LvshxBPM8=";
           };
 
           ports = {
