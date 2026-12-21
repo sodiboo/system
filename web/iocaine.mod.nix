@@ -66,25 +66,44 @@
           buildInputs = prev.buildInputs ++ [ pkgs.zstd ];
         });
 
-        config = {
-          initial-seed-file = "/run/current-system/boot.json";
-          server.main = {
-            bind = "sd-listen:main";
-            mode = "http";
-            use.handler-from = "default";
-          };
+        config =
+          let
+            corpus = builtins.map (p: "${pkgs.callPackage p { }}") (
+              lib.filesystem.listFilesRecursive ./iocaine-corpus
+            );
+          in
+          {
+            initial-seed-file = "/run/current-system/boot.json";
+            server.main = {
+              bind = "sd-listen:main";
+              mode = "http";
+              use.handler-from = "nsoe";
+            };
 
-          handler.default.config = {
-            ai-robots-txt-path = "${pkgs.ai-robots-txt}/robots.json";
+            handler.default.config = {
+              ai-robots-txt-path = "${pkgs.ai-robots-txt}/robots.json";
 
-            sources = {
-              wordlists = [ "${pkgs.miscfiles}/share/web2" ];
-              training-corpus = builtins.map (p: "${pkgs.callPackage p { }}") (
-                lib.filesystem.listFilesRecursive ./iocaine-corpus
-              );
+              sources = {
+                wordlists = [ "${pkgs.miscfiles}/share/web2" ];
+                training-corpus = corpus;
+              };
+            };
+            handler.nsoe = {
+              path = "${pkgs.nam-shub-of-enki}";
+              config = {
+                inherits = "default";
+
+                checks.ai-robots-txt.path = "${pkgs.ai-robots-txt}/robots.json";
+                checks.cookie-monster.forgejo-hosts = [ "turning.computers.gay" ];
+                checks.cookie-monster.fediverse-hosts = [ "gaysex.cloud" ];
+
+                sources = {
+                  wordlists = [ "${pkgs.miscfiles}/share/web2" ];
+                  training-corpus = corpus;
+                };
+              };
             };
           };
-        };
       };
     };
 }
