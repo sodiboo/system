@@ -63,7 +63,7 @@
           # instead of statically rebuilding a vendored version of the C library.
           # but nixocaine package for iocaine didn't deal with that yet.
           # that's why i'm manually adding `pkgs.zstd`.
-          buildInputs = prev.buildInputs ++ [pkgs.zstd];
+          buildInputs = prev.buildInputs ++ [ pkgs.zstd ];
         });
 
         config = {

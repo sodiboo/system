@@ -136,7 +136,7 @@
             container.network = "host";
 
             server.connections.default = {
-              url ="${config.services.forgejo.settings.server.ROOT_URL}";
+              url = "${config.services.forgejo.settings.server.ROOT_URL}";
 
               uuid = "753bc526-7e2d-46ec-8b55-3d29bb1d5a73";
             };
@@ -147,7 +147,8 @@
           # then the setting gets the value `file:$CREDENTIALS_DIRECTORY/...` (where ... is arbitrary)
           # and indeed, `file:*` is a "URL".
           # so this higher-order version of `token_url` really takes a *path* and that's not a type error.
-          secrets.server.connections.default.token_url = config.sops.secrets.forgejo-actions-runner-token.path;
+          secrets.server.connections.default.token_url =
+            config.sops.secrets.forgejo-actions-runner-token.path;
         };
       };
 
